@@ -26,3 +26,11 @@ export const uploadFile = async (
     uploadStream.end(buffer);
   });
 };
+
+export const deleteFile = async(
+    storageKey:string
+):Promise<void>=>{
+const bucket = getGridFSBucket();
+const fileId = new mongoose.Types.ObjectId(storageKey);
+await bucket.delete(fileId)
+}
