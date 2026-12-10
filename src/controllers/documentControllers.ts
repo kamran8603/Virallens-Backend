@@ -2,11 +2,9 @@ import { Response } from "express";
 import { AuthRequest } from "../middlewares/authMiddleware.js";
 import Document from "../models/Document.js";
 import { deleteFile, uploadFile } from "../services/storageServices.js";
-import {
-    uploadFile,
-    deleteFile
-} from "../services/storageServices.js";
 import mongoose from "mongoose";
+import { extractPdfText } from "../services/pdfService.js";
+import { chunkText } from "../services/chunkService.js";
 
 export const uploadDocument = async (req: AuthRequest, res: Response) => {
   try {
@@ -17,6 +15,10 @@ export const uploadDocument = async (req: AuthRequest, res: Response) => {
       return res.status(400).json({ message: "Please upload a pdf " });
     }
     const { originalname, size, mimetype, buffer } = req.file;
+    const pages = await extractPdfText(buffer)
+    const chunks = chunkText(pages)
+    console.log(pages)
+    console.log("total chunks", chunks.length);
     const storageKey = await uploadFile(originalname, buffer);
     const document = await Document.create({
       userId: req.userId,
