@@ -46,4 +46,5 @@ const documentSchema = new Schema<IDocument>(
     },{timestamps:true},
 )
 
-const document = model<IDocument>("Document", documentSchema);
+const Document = model<IDocument>("Document", documentSchema);
+export default Document;
