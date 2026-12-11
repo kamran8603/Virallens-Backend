@@ -1,4 +1,4 @@
-import type { PdfPage } from "./pdfServices.js";
+import type { PdfPage } from "./pdfService.js";
 
 export interface TextChunk {
     pageNumber: number;

@@ -1,6 +1,6 @@
 import { text } from "node:stream/consumers";
 import { PDFParse } from "pdf-parse";
-interface PdfPage {
+export interface PdfPage {
     pageNumber: number;
     text: string;
 }
