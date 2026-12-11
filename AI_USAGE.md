@@ -7,6 +7,6 @@
 - Help me debug TypeScript errors and authentication issues.
 - Assist with API integration and deployment troubleshooting.
 
-## 2. JWT Validation Issue and Correction
+## 2. AI Mistake and Correction
 
-While working on JWT authentication, an incorrect condition was introduced during token validation. I identified the issue while testing the protected API in Postman, reviewed the middleware logic, and corrected the validation condition. I then tested the endpoint again to verify its behaviour.
+AI suggested a deployment configuration that caused a 404 error despite a successful build. I identified the issue by testing the deployed URL and reviewing the build logs. I corrected the deployment approach by switching from Netlify to Vercel and verified that the application page was accessible.
