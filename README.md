@@ -117,4 +117,6 @@ The submission check scanned the five reachable backend commits and both local s
 
 An AI coding assistant helped extend the existing frontend by reading the backend contracts, wiring document replacement and sourced chat, and adding loading and error feedback. It also helped write the submission docs and run browser and HTTP smoke checks. The implementation uses Gemini at runtime for embeddings and answer generation. Test outcomes above reflect observed application behavior.
 
+See [AI_USAGE.md](AI_USAGE.md) for the AI usage disclosure.
+
 See [DEMO.md](DEMO.md) for the recording script and [SUBMISSION.md](SUBMISSION.md) for the Git submission commands.
